@@ -1,0 +1,53 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35913.81
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Product.Microservice", "Microservices\Product.Microservice\Product.Microservice.csproj", "{CFFD4820-F50B-9944-17B1-E421EED56B2A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Microservices", "Microservices", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ApiGateway", "ApiGateway", "{BE921B36-05F4-4133-AF2E-A0D5F9BA30F3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OcelotApiGateway", "ApiGateway\OcelotApiGateway\OcelotApiGateway.csproj", "{51A89223-3C10-4700-B880-B243849BF8DF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Customer.Microservice", "Microservices\Customer.Microservice\Customer.Microservice.csproj", "{99391FD3-5100-4052-8583-D11CBE1C6E4F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Order.Microservice", "Microservices\Order.Microservice\Order.Microservice.csproj", "{447EE5FB-0B0B-407A-81C8-1902FDCB6321}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CFFD4820-F50B-9944-17B1-E421EED56B2A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CFFD4820-F50B-9944-17B1-E421EED56B2A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CFFD4820-F50B-9944-17B1-E421EED56B2A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CFFD4820-F50B-9944-17B1-E421EED56B2A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{51A89223-3C10-4700-B880-B243849BF8DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{51A89223-3C10-4700-B880-B243849BF8DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{51A89223-3C10-4700-B880-B243849BF8DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{51A89223-3C10-4700-B880-B243849BF8DF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{99391FD3-5100-4052-8583-D11CBE1C6E4F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{99391FD3-5100-4052-8583-D11CBE1C6E4F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{99391FD3-5100-4052-8583-D11CBE1C6E4F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{99391FD3-5100-4052-8583-D11CBE1C6E4F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{447EE5FB-0B0B-407A-81C8-1902FDCB6321}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{447EE5FB-0B0B-407A-81C8-1902FDCB6321}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{447EE5FB-0B0B-407A-81C8-1902FDCB6321}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{447EE5FB-0B0B-407A-81C8-1902FDCB6321}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{CFFD4820-F50B-9944-17B1-E421EED56B2A} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{51A89223-3C10-4700-B880-B243849BF8DF} = {BE921B36-05F4-4133-AF2E-A0D5F9BA30F3}
+		{99391FD3-5100-4052-8583-D11CBE1C6E4F} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{447EE5FB-0B0B-407A-81C8-1902FDCB6321} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FE258CBD-4F9C-42F7-AA80-B78665FD83C3}
+	EndGlobalSection
+EndGlobal
