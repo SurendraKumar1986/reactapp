@@ -6,8 +6,7 @@ const Cart = () => {
 
     return (
         <div>
-            <h1>This is Cart</h1>
-            <h1>This is Cart 2</h1>
+            <h1>This is Cart for modification version</h1>
             <ul>
                 {cart?.item && Array.isArray(cart.item) ? (
                     cart.item.map((itm, index) => (
