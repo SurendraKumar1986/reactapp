@@ -10,6 +10,7 @@ function App() {
     <>
       <div>
      <h1>welcom to react app with version 19</h1>
+     <h1>welcom to react app with version 19 new version also</h1>
       </div>
       <h1>Vite + React</h1>
       <div className="card">
