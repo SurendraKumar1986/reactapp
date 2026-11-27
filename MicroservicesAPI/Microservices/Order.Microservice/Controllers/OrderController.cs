@@ -31,7 +31,7 @@ namespace Order.Microservice.Controllers
             return Ok(result);
         }
         [HttpGet("GetOrderById")]
-        public async Task<IActionResult> GetByIdAsync(string id)
+        public async Task<IActionResult> GetByIdAsync(int id)
         {
             Result result = null;
             try
@@ -74,7 +74,7 @@ namespace Order.Microservice.Controllers
             return Ok(result);
         }
         [HttpDelete("DeleteOrder")]
-        public async Task<IActionResult> DeleteAsync(string id)
+        public async Task<IActionResult> DeleteAsync(int id)
         {
             Result result = null;
             try

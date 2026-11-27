@@ -1,14 +1,14 @@
-﻿using Product.Microservice.Entities;
+﻿using Products.Microservice.Entities;
 
-namespace Product.Microservice.Repositories.Interface
+namespace Products.Microservice.Repositories.Interface
 {
     public interface ICategoryRepository
     {
         Task<Result> GetAllAsync();
-        Task<Result> GetByIdAsync(int Id);
-        Task<Result> AddAsync(GroceryCategory product);
-        Task<Result> UpdateAsync(GroceryCategory product);
-        Task<Result> DeleteAsync(int id);
+        Task<Result> GetByIdAsync(int CategoryId);
+        Task<Result> AddAsync(Category category);
+        Task<Result> UpdateAsync(Category category);
+        Task<Result> DeleteAsync(int CategoryId);
         Task SaveAsync();
     }
 }

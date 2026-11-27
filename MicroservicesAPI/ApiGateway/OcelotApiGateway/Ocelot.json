@@ -1,128 +1,257 @@
 {
-
-    "Routes": [
+  "Routes": [
+    {
+      "DownstreamPathTemplate": "/api/Auth/Login",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
         {
-            "DownstreamPathTemplate": "/api/Product",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5089
-                }
-            ],
-            "UpstreamPathTemplate": "/gateway/Product",
-            "UpstreamHttpMethod": [ "POST", "PUT", "GET" ]
-        },
-        {
-            "DownstreamPathTemplate": "/api/Product/{id}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5089
-                }
-            ],
-            "UpstreamPathTemplate": "/gateway/Product/{id}",
-            "UpstreamHttpMethod": [ "GET", "DELETE" ]
-        },
-        {
-            "DownstreamPathTemplate": "/api/Category",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5089
-                }
-            ],
-            "UpstreamPathTemplate": "/gateway/Category",
-            "UpstreamHttpMethod": [ "POST", "PUT", "GET" ]
-        },
-        {
-            "DownstreamPathTemplate": "/api/Category/{id}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5089
-                }
-            ],
-            "UpstreamPathTemplate": "/gateway/Category/{id}",
-            "UpstreamHttpMethod": [ "GET", "DELETE" ]
-        },
-        {
-            "DownstreamPathTemplate": "/api/Customer",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5142
-                }
-            ],
-            "UpstreamPathTemplate": "/gateway/Customer",
-            "UpstreamHttpMethod": [ "POST", "PUT", "GET" ]
-        },
-        {
-            "DownstreamPathTemplate": "/api/Customer/{id}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5142
-                }
-            ],
-            "UpstreamPathTemplate": "/gateway/Customer/{id}",
-            "UpstreamHttpMethod": [ "GET", "DELETE" ]
-        },
-        {
-            "DownstreamPathTemplate": "/api/Order/{everything}",
-            "DownstreamScheme": "http",
-            "DownstreamHostAndPorts": [
-                {
-                    "Host": "localhost",
-                    "Port": 5015
-                }
-            ],
-            "UpstreamPathTemplate": "/gateway/Order/{everything}",
-            "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ]
+          "Host": "localhost",
+          "Port": 5141
         }
-        //{
-        //    "DownstreamPathTemplate": "/api/Order",
-        //    "DownstreamScheme": "http",
-        //    "DownstreamHostAndPorts": [
-        //        {
-        //            "Host": "localhost",
-        //            "Port": 5015
-        //        }
-        //    ],
-        //    "UpstreamPathTemplate": "/gateway/Order",
-        //    "UpstreamHttpMethod": [ "GET", "PUT" ]
-        //},
-        //{
-        //    "DownstreamPathTemplate": "/api/Order/AddOrder",
-        //    "DownstreamScheme": "http",
-        //    "DownstreamHostAndPorts": [
-        //        {
-        //            "Host": "localhost",
-        //            "Port": 5015
-        //        }
-        //    ],
-        //    "UpstreamPathTemplate": "/gateway/Order/AddOrder",
-        //    "UpstreamHttpMethod": [ "POST" ] // ✅ must include POST
-        //},
-        //{
-        //    "DownstreamPathTemplate": "/api/Order/{id}",
-        //    "DownstreamScheme": "http",
-        //    "DownstreamHostAndPorts": [
-        //        {
-        //            "Host": "localhost",
-        //            "Port": 5015
-        //        }
-        //    ],
-        //    "UpstreamPathTemplate": "/gateway/Order/{id}",
-        //    "UpstreamHttpMethod": [ "GET", "DELETE" ]
-        //}
-    ],
-    "GlobalConfiguration": {
-        "BaseUrl": "http://localhost:5145"
+      ],
+      "UpstreamPathTemplate": "/gateway/Auth/login",
+      "UpstreamHttpMethod": [ "POST" ],
+      "RateLimitOptions": {
+        "EnableRateLimiting": true,
+        "Limit": 5,
+        "Period": "30s",
+        "ClientIdHeader": "X-Client-Id",
+        "QuotaExceededMessage": "Rate limit exceeded. Please try again later.",
+        "HttpStatusCode": 429
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/Auth/Register",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5141
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/Auth/register",
+      "UpstreamHttpMethod": [ "POST" ],
+      "RateLimitOptions": {
+        "EnableRateLimiting": true,
+        "Limit": 3,
+        "Period": "30s",
+        "ClientIdHeader": "X-Client-Id",
+        "QuotaExceededMessage": "Rate limit exceeded. Please try again later.",
+        "HttpStatusCode": 429
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/Product/GetAllProducts",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5089
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/Product/GetAllProducts",
+      "UpstreamHttpMethod": [ "GET" ],
+      "RateLimitOptions": {
+        "EnableRateLimiting": true,
+        "Limit": 3,
+        "Period": "30s",
+        "ClientIdHeader": "X-Client-Id",
+        "QuotaExceededMessage": "Rate limit exceeded. Please try again later.",
+        "HttpStatusCode": 429
+      },
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/Product/GetProductById",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5089
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/Product/GetProductById",
+      "UpstreamHttpMethod": [ "GET" ],
+      "RateLimitOptions": {
+        "EnableRateLimiting": true,
+        "Limit": 3,
+        "Period": "30s",
+        "ClientIdHeader": "X-Client-Id",
+        "QuotaExceededMessage": "Rate limit exceeded. Please try again later.",
+        "HttpStatusCode": 429
+      },
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/Product/AddProduct",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5089
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/Product/AddProduct",
+      "UpstreamHttpMethod": [ "POST" ],
+      "RateLimitOptions": {
+        "EnableRateLimiting": true,
+        "Limit": 3,
+        "Period": "30s",
+        "ClientIdHeader": "X-Client-Id",
+        "QuotaExceededMessage": "Rate limit exceeded. Please try again later.",
+        "HttpStatusCode": 429
+      },
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/Product/UpdateProduct",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5089
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/Product/UpdateProduct",
+      "UpstreamHttpMethod": [ "PUT" ],
+      "RateLimitOptions": {
+        "EnableRateLimiting": true,
+        "Limit": 3,
+        "Period": "30s",
+        "ClientIdHeader": "X-Client-Id",
+        "QuotaExceededMessage": "Rate limit exceeded. Please try again later.",
+        "HttpStatusCode": 429
+      },
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/Product/RemoveProduct",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5089
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/Product/RemoveProduct",
+      "UpstreamHttpMethod": [ "DELETE" ],
+      "RateLimitOptions": {
+        "EnableRateLimiting": true,
+        "Limit": 3,
+        "Period": "30s",
+        "ClientIdHeader": "X-Client-Id",
+        "QuotaExceededMessage": "Rate limit exceeded. Please try again later.",
+        "HttpStatusCode": 429
+      },
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/Category/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5089
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/Category/{everything}",
+      "UpstreamHttpMethod": [ "POST", "PUT", "GET", "DELETE" ],
+      "RateLimitOptions": {
+        "EnableRateLimiting": true,
+        "Limit": 3,
+        "Period": "30s",
+        "ClientIdHeader": "X-Client-Id",
+        "QuotaExceededMessage": "Rate limit exceeded. Please try again later.",
+        "HttpStatusCode": 429
+      },
+      "AuthenticationOptions": {
+        "AuthenticationProviderKey": "Bearer",
+        "AllowedScopes": []
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/Category",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5089
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/Category",
+      "UpstreamHttpMethod": [ "POST", "PUT", "GET" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Category/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5089
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/Category/{id}",
+      "UpstreamHttpMethod": [ "GET", "DELETE" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Customer",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5142
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/Customer",
+      "UpstreamHttpMethod": [ "POST", "PUT", "GET" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Customer/{id}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5142
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/Customer/{id}",
+      "UpstreamHttpMethod": [ "GET", "DELETE" ]
+    },
+    {
+      "DownstreamPathTemplate": "/api/Order/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5015
+        }
+      ],
+      "UpstreamPathTemplate": "/gateway/Order/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ]
     }
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:5145",
+    //"RateLimitOptions": {
+    //  "DisableRateLimitHeaders": false,
+    //  "ClientIdHeader": "X-Client-Id",
+    //  "QuotaExceededMessage": "Rate limit exceeded. Please try again later.",
+    //  "HttpStatusCode": 429
+    //}
+  }
 }

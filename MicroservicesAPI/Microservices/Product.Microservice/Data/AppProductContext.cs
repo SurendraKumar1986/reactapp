@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
-namespace Product.Microservice.Data
+namespace Products.Microservice.Data
 {
     public class AppProductContext: DbContext
     {
@@ -8,7 +8,11 @@ namespace Product.Microservice.Data
         {
             
         }
-        public DbSet<Entities.GroceryProduct> GroceryProducts { get; set; }
-        public DbSet<Entities.GroceryCategory> GroceryCategories { get; set; }
+
+        public DbSet<Entities.Category> Categories { get; set; }
+        public DbSet<Entities.Brand> Brands { get; set; }
+        public DbSet<Entities.Product> Products { get; set; }
+        public DbSet<Entities.ProductImage> ProductImages { get; set; }
+        public DbSet<Entities.ProductVariant> ProductVariants { get; set; }
     }
 }

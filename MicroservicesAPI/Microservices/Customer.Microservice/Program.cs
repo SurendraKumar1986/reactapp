@@ -1,7 +1,7 @@
 ﻿using Customer.Microservice.Repositories.Interface;
 using Customer.Microservice.Repositories.Service;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 

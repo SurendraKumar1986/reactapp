@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.13.35913.81
+# Visual Studio Version 18
+VisualStudioVersion = 18.8.12009.203
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Product.Microservice", "Microservices\Product.Microservice\Product.Microservice.csproj", "{CFFD4820-F50B-9944-17B1-E421EED56B2A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Products.Microservice", "Microservices\Product.Microservice\Products.Microservice.csproj", "{CFFD4820-F50B-9944-17B1-E421EED56B2A}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Microservices", "Microservices", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject
@@ -14,6 +14,20 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Customer.Microservice", "Microservices\Customer.Microservice\Customer.Microservice.csproj", "{99391FD3-5100-4052-8583-D11CBE1C6E4F}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Order.Microservice", "Microservices\Order.Microservice\Order.Microservice.csproj", "{447EE5FB-0B0B-407A-81C8-1902FDCB6321}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cart.Microservice", "Cart.Microservice\Cart.Microservice.csproj", "{9ECFDDF3-6560-422C-9A75-C7D2E23E6D75}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Payment.Microservice", "Payment.Microservice\Payment.Microservice.csproj", "{63325120-8E94-4D7A-A6C3-38C84EA526A9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shipping.Microservice", "Shipping.Microservice\Shipping.Microservice.csproj", "{7615AAE4-A17D-4807-90D6-89ED4E17F4EF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InventoryService", "InventoryService\InventoryService.csproj", "{B363FCEB-D2C6-4F3C-BA82-8F2D96B4A172}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PromotionService", "PromotionService\PromotionService.csproj", "{D5A65A8B-323E-4A94-AA4A-9393E437CD42}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReviewService", "ReviewService\ReviewService.csproj", "{C9861EC6-A986-4779-A03C-E3DB88299567}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuthServices", "AuthServices\AuthServices.csproj", "{018E98F2-8C8C-4216-94F4-772C22D2D76C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -37,6 +51,34 @@ Global
 		{447EE5FB-0B0B-407A-81C8-1902FDCB6321}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{447EE5FB-0B0B-407A-81C8-1902FDCB6321}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{447EE5FB-0B0B-407A-81C8-1902FDCB6321}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9ECFDDF3-6560-422C-9A75-C7D2E23E6D75}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9ECFDDF3-6560-422C-9A75-C7D2E23E6D75}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9ECFDDF3-6560-422C-9A75-C7D2E23E6D75}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9ECFDDF3-6560-422C-9A75-C7D2E23E6D75}.Release|Any CPU.Build.0 = Release|Any CPU
+		{63325120-8E94-4D7A-A6C3-38C84EA526A9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{63325120-8E94-4D7A-A6C3-38C84EA526A9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{63325120-8E94-4D7A-A6C3-38C84EA526A9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{63325120-8E94-4D7A-A6C3-38C84EA526A9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7615AAE4-A17D-4807-90D6-89ED4E17F4EF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7615AAE4-A17D-4807-90D6-89ED4E17F4EF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7615AAE4-A17D-4807-90D6-89ED4E17F4EF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7615AAE4-A17D-4807-90D6-89ED4E17F4EF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B363FCEB-D2C6-4F3C-BA82-8F2D96B4A172}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B363FCEB-D2C6-4F3C-BA82-8F2D96B4A172}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B363FCEB-D2C6-4F3C-BA82-8F2D96B4A172}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B363FCEB-D2C6-4F3C-BA82-8F2D96B4A172}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D5A65A8B-323E-4A94-AA4A-9393E437CD42}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D5A65A8B-323E-4A94-AA4A-9393E437CD42}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D5A65A8B-323E-4A94-AA4A-9393E437CD42}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D5A65A8B-323E-4A94-AA4A-9393E437CD42}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C9861EC6-A986-4779-A03C-E3DB88299567}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C9861EC6-A986-4779-A03C-E3DB88299567}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C9861EC6-A986-4779-A03C-E3DB88299567}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C9861EC6-A986-4779-A03C-E3DB88299567}.Release|Any CPU.Build.0 = Release|Any CPU
+		{018E98F2-8C8C-4216-94F4-772C22D2D76C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{018E98F2-8C8C-4216-94F4-772C22D2D76C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{018E98F2-8C8C-4216-94F4-772C22D2D76C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{018E98F2-8C8C-4216-94F4-772C22D2D76C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -46,6 +88,13 @@ Global
 		{51A89223-3C10-4700-B880-B243849BF8DF} = {BE921B36-05F4-4133-AF2E-A0D5F9BA30F3}
 		{99391FD3-5100-4052-8583-D11CBE1C6E4F} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{447EE5FB-0B0B-407A-81C8-1902FDCB6321} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{9ECFDDF3-6560-422C-9A75-C7D2E23E6D75} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{63325120-8E94-4D7A-A6C3-38C84EA526A9} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{7615AAE4-A17D-4807-90D6-89ED4E17F4EF} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{B363FCEB-D2C6-4F3C-BA82-8F2D96B4A172} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{D5A65A8B-323E-4A94-AA4A-9393E437CD42} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{C9861EC6-A986-4779-A03C-E3DB88299567} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{018E98F2-8C8C-4216-94F4-772C22D2D76C} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {FE258CBD-4F9C-42F7-AA80-B78665FD83C3}

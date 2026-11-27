@@ -1,11 +1,11 @@
 ﻿using System.Data;
 using System.Threading.Tasks;
-using Product.Microservice.Data;
-using Product.Microservice.Entities;
-using Product.Microservice.Repositories.Interface;
+using Products.Microservice.Data;
+using Products.Microservice.Entities;
+using Products.Microservice.Repositories.Interface;
 using Microsoft.EntityFrameworkCore;
 
-namespace Product.Microservice.Repositories.Service
+namespace Products.Microservice.Repositories.Service
 {
     public class CategoryRepository : ICategoryRepository
     {
@@ -21,7 +21,7 @@ namespace Product.Microservice.Repositories.Service
             Result result = null;
             try
             {
-                var category = await _context.GroceryCategories.ToListAsync();
+                var category = await _context.Categories.ToListAsync();
 
                 result = new Result() { Results = category };
 
@@ -40,12 +40,12 @@ namespace Product.Microservice.Repositories.Service
 
         }
 
-        public async Task<Result> GetByIdAsync(int Id)
+        public async Task<Result> GetByIdAsync(int CategoryId)
         {
             Result result = null;
             try
             {
-                var _categoryById = await _context.GroceryCategories.Where(x => x.CategoryId == Id).FirstOrDefaultAsync();
+                var _categoryById = await _context.Categories.Where(x => x.CategoryId == CategoryId).FirstOrDefaultAsync();
                 result = new Result() { Results = _categoryById };
             }
             catch (Exception)
@@ -60,15 +60,15 @@ namespace Product.Microservice.Repositories.Service
             return result;
         }
 
-        public async Task<Result> AddAsync(GroceryCategory category)
+        public async Task<Result> AddAsync(Category category)
         {
             Result result = null;
             try
             {
-                bool isExist = await _context.GroceryCategories.AnyAsync(x => x.CategoryName == category.CategoryName);
+                bool isExist = await _context.Categories.AnyAsync(x => x.CategoryName == category.CategoryName);
                 if (!isExist)
                 {
-                    await _context.GroceryCategories.AddAsync(category);
+                    await _context.Categories.AddAsync(category);
                     await _context.SaveChangesAsync();
                     result = new Result() { Status = true, SubCode = 200, Message = "Successful" };
                 }
@@ -86,12 +86,12 @@ namespace Product.Microservice.Repositories.Service
 
         }
 
-        public async Task<Result> UpdateAsync(GroceryCategory category)
+        public async Task<Result> UpdateAsync(Category category)
         {
             Result result = null;
             try
             {
-                _context.GroceryCategories.Update(category);
+                _context.Categories.Update(category);
                 await _context.SaveChangesAsync();
                 result = new Result() { Status = true, SubCode = 200, Message = "Successful" };
             }
@@ -102,14 +102,13 @@ namespace Product.Microservice.Repositories.Service
             return result;
         }
 
-        public async Task<Result> DeleteAsync(int id)
+        public async Task<Result> DeleteAsync(int CategoryId)
         {
 
             Result result = null;
             try
             {
-                await _context.GroceryCategories.Where(x => x.CategoryId == id).ExecuteDeleteAsync();
-                await _context.SaveChangesAsync();
+                await _context.Categories.Where(x => x.CategoryId == CategoryId).ExecuteDeleteAsync();
                 result = new Result() { Status = true, SubCode = 200, Message = "Successful" };
             }
             catch (Exception)

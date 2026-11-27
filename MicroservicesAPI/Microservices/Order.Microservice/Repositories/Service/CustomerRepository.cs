@@ -38,7 +38,7 @@ namespace Order.Microservice.Repositories.Service
             }
             return result;
         }
-        public async Task<Result> GetByIdAsync(string id)
+        public async Task<Result> GetByIdAsync(int id)
         {
             Result result = null;
             try
@@ -95,7 +95,7 @@ namespace Order.Microservice.Repositories.Service
             }
             return result;
         }
-        public async Task<Result> DeleteAsync(string id)
+        public async Task<Result> DeleteAsync(int id)
         {
 
             Result result = null;

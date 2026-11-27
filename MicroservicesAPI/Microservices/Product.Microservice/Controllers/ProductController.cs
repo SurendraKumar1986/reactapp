@@ -1,11 +1,13 @@
-﻿using Product.Microservice.Data;
-using Product.Microservice.Entities;
-using Product.Microservice.Repositories.Interface;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
+using Products.Microservice.Data;
+using Products.Microservice.Entities;
+using Products.Microservice.Repositories.Interface;
 
-namespace Product.Microservice.Controllers
+namespace Products.Microservice.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
@@ -48,7 +50,7 @@ namespace Product.Microservice.Controllers
             return Ok(result);
         }
         [HttpPost("AddProduct")]
-        public async Task<IActionResult> Add(GroceryProduct product)
+        public async Task<IActionResult> Add(Product product)
         {
             Result result = null;
             try
@@ -70,7 +72,7 @@ namespace Product.Microservice.Controllers
             }
         }
         [HttpPut("UpdateProduct")]
-        public async Task<IActionResult> Update(GroceryProduct product)
+        public async Task<IActionResult> Update(Product product)
         {
             try
             {
@@ -79,11 +81,16 @@ namespace Product.Microservice.Controllers
                 if (result.Results == null) return NotFound();
                 else
                 {
-                    //result.Results.ProductName = product.ProductName;
+                    result.Results.ProductName = product.ProductName;
                     result.Results.Description = product.Description;
-                    result.Results.Price = product.Price;
-                    result.Results.Quantity = product.Quantity;
+                    result.Results.SKU = product.SKU;
+                    result.Results.Barcode = product.Barcode;
+                    result.Results.BasePrice = product.BasePrice;
+                    result.Results.TaxPercentage = product.TaxPercentage;
+                    result.Results.Weight = product.Weight;
+                    result.Results.Status = product.Status;
                     result.Results.CreatedDate = DateTime.Now;
+                    result.Results.ModifiedDate = DateTime.Now;
                     await _repository.UpdateAsync(result.Results);
                     return Ok(result);
                 }

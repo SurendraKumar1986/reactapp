@@ -1,4 +1,4 @@
-﻿using Microsoft.OpenApi.Models;
+﻿using Microsoft.OpenApi;
 using Order.Microservice.MongoDatabaseSetting;
 using Order.Microservice.Repositories.Interface;
 using Order.Microservice.Repositories.Service;

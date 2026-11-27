@@ -1,4 +1,4 @@
-﻿namespace Product.Microservice.Entities
+﻿namespace Products.Microservice.Entities
 {
     public class Result
     {

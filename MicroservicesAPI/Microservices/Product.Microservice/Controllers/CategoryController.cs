@@ -1,22 +1,22 @@
-﻿using Product.Microservice.Data;
-using Product.Microservice.Entities;
-using Product.Microservice.Repositories.Interface;
+﻿using Products.Microservice.Data;
+using Products.Microservice.Entities;
+using Products.Microservice.Repositories.Interface;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace Product.Microservice.Controllers
+namespace Products.Microservice.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
     public class CategoryController : ControllerBase
     {
-        public ICategoryRepository _groceryrepository;
+        public ICategoryRepository _categoryrepository;
 
-        public CategoryController(ICategoryRepository groceryrepository)
+        public CategoryController(ICategoryRepository categoryrepository)
         {
-            _groceryrepository = groceryrepository;
+            _categoryrepository = categoryrepository;
         }
 
         [HttpGet("GetAllCategories")]
@@ -25,7 +25,7 @@ namespace Product.Microservice.Controllers
             Result result = null;
             try
             {
-                result = await _groceryrepository.GetAllAsync();
+                result = await _categoryrepository.GetAllAsync();
             }
             catch (Exception)
             {
@@ -35,12 +35,12 @@ namespace Product.Microservice.Controllers
         }
 
         [HttpGet("GetCategoryById")]
-        public async Task<IActionResult> GetByIdAsync(int id)
+        public async Task<IActionResult> GetByIdAsync(int CategoryId)
         {
             Result result = null;
             try
             {
-                result = await _groceryrepository.GetByIdAsync(id);
+                result = await _categoryrepository.GetByIdAsync(CategoryId);
             }
             catch (Exception)
             {
@@ -49,12 +49,12 @@ namespace Product.Microservice.Controllers
             return Ok(result);
         }
         [HttpPost("AddCategory")]
-        public async Task<IActionResult> Add(GroceryCategory category)
+        public async Task<IActionResult> Add(Category category)
         {
             Result result = null;
             try
             {
-                result = await _groceryrepository.AddAsync(category);
+                result = await _categoryrepository.AddAsync(category);
                 if (result.Status)
                     return Ok(result);
                 else
@@ -69,21 +69,20 @@ namespace Product.Microservice.Controllers
                     Message = "Unexpected error occurred"
                 });
             }
-
         }
         [HttpPut("UpdateCategory")]
-        public async Task<IActionResult> Update(GroceryCategory category)
+        public async Task<IActionResult> Update(Category category)
         {
             try
             {
                 Result result = null;
-                result = await _groceryrepository.GetByIdAsync(category.CategoryId);
+                result = await _categoryrepository.GetByIdAsync(category.CategoryId);
 
                 if (result.Results == null) return NotFound();
                 else
                 {
                     result.Results.CategoryName = category.CategoryName;
-                    await _groceryrepository.UpdateAsync(result.Results);
+                    await _categoryrepository.UpdateAsync(result.Results);
                     return Ok(new { Message = "Category updated successfully" });
                 }
             }
@@ -98,13 +97,29 @@ namespace Product.Microservice.Controllers
             }
         }
         [HttpDelete("RemoveCategory")]
-        public async Task<IActionResult> Delete(int id)
+        public async Task<IActionResult> Delete(int CategoryId)
         {
-            var _category = await _groceryrepository.GetByIdAsync(id);
-            if (_category == null) return NotFound();
-            _groceryrepository.DeleteAsync(id);
-            await _groceryrepository.SaveAsync();
-            return Ok(new { Message = "Category removed successfully" });
+            try
+            {
+                Result result = null;
+                result = await _categoryrepository.GetByIdAsync(CategoryId);
+                if (result.Results == null)
+                    return NotFound();
+                else
+                    await _categoryrepository.DeleteAsync(result.Results.CategoryId);
+
+                return Ok(result);
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new Result
+                {
+                    Status = false,
+                    SubCode = 500,
+                    Message = "Unexpected error occurred"
+                });
+            }
+
         }
 
     }

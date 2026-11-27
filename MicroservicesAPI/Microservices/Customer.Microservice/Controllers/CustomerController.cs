@@ -58,7 +58,7 @@ namespace Customer.Microservice.Controllers
             Result result = null;
             try
             {
-                Result result = await _customerrepository.AddAsync(customer);
+                result = await _customerrepository.AddAsync(customer);
                 if (result.Status)
                     return Ok(result);
                 else
