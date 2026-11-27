@@ -1,0 +1,6 @@
+@Shipping.Microservice_HostAddress = http://localhost:5053
+
+GET {{Shipping.Microservice_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
