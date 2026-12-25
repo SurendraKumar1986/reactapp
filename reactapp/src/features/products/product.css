@@ -1,0 +1,14 @@
+
+.product-table {
+  white-space: nowrap;
+}
+
+.product-table th,
+.product-table td {
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.hide-column {
+  display: none;
+}
